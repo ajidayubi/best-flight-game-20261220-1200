@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Northlight Ferry — an aurora rescue flight</title>
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #0a1428;
+    font-family: "Trebuchet MS", "Segoe UI", Verdana, sans-serif; color: #eaf4ff; }
+  #sky { position: fixed; inset: 0; width: 100%; height: 100%; display: block; }
+  .panel { position: fixed; inset: 0; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; text-align: center;
+    background: linear-gradient(180deg, rgba(6,14,34,.18), rgba(6,14,34,.55) 78%); }
+  .hidden { display: none !important; }
+  h1 { font-size: 64px; letter-spacing: 6px; margin: 0; color: #ffffff;
+    text-shadow: 0 0 22px rgba(94,255,190,.75), 0 3px 0 rgba(10,30,60,.8); }
+  h1 .thin { color: #9fe8c8; font-weight: 300; }
+  .tag { font-size: 19px; margin: 6px 0 22px; color: #cfe9ff;
+    text-shadow: 0 1px 6px rgba(0,0,0,.8); }
+  .missions { display: flex; gap: 14px; }
+  .mission { width: 248px; padding: 14px 16px 12px; border-radius: 14px; cursor: pointer;
+    background: rgba(10,26,52,.78); border: 1px solid rgba(140,220,255,.45);
+    box-shadow: 0 8px 30px rgba(0,0,0,.45); transition: transform .12s, border-color .12s; }
+  .mission:hover { transform: translateY(-3px); border-color: #7dffc4; }
+  .mission h2 { margin: 0 0 6px; font-size: 20px; color: #ffe9a8; letter-spacing: 1px; }
+  .mission p { margin: 0; font-size: 14px; line-height: 1.45; color: #d7ecff; }
+  .mission .meta { margin-top: 9px; font-size: 12px; color: #8fd8ff; letter-spacing: 1px; }
+  .keys { margin-top: 20px; font-size: 14px; color: #bcd9f5; line-height: 1.7;
+    text-shadow: 0 1px 5px rgba(0,0,0,.9); }
+  .keys b { color: #fff; background: rgba(20,44,80,.85); border: 1px solid rgba(150,210,255,.5);
+    border-bottom-width: 3px; border-radius: 5px; padding: 0 7px; font-weight: 600; }
+  #banner { position: fixed; top: 18px; left: 50%; transform: translateX(-50%);
+    font-size: 21px; letter-spacing: 2px; color: #eafff3; pointer-events: none;
+    text-shadow: 0 0 12px rgba(60,255,180,.8), 0 2px 4px rgba(0,0,0,.8); }
+  #toast { position: fixed; top: 58px; left: 50%; transform: translateX(-50%);
+    font-size: 17px; color: #ffe9a8; pointer-events: none; opacity: 0;
+    transition: opacity .25s; text-shadow: 0 2px 5px rgba(0,0,0,.85); }
+  #resultStamp { font-size: 52px; letter-spacing: 4px; color: #ffe9a8;
+    text-shadow: 0 0 20px rgba(255,190,80,.7), 0 3px 0 rgba(60,30,0,.8); }
+  #resultNote { font-size: 19px; line-height: 1.65; color: #e6f4ff; max-width: 640px;
+    text-shadow: 0 1px 6px rgba(0,0,0,.9); }
+  .again { margin-top: 18px; font-size: 16px; color: #9fe8c8; cursor: pointer;
+    border: 1px solid rgba(125,255,196,.6); border-radius: 10px; padding: 9px 22px;
+    background: rgba(8,34,40,.75); }
+  .again:hover { background: rgba(14,60,58,.85); }
+</style>
+</head>
+<body>
+<canvas id="sky"></canvas>
+<div id="banner"></div>
+<div id="toast"></div>
+
+<section id="title" class="panel">
+  <h1>NORTHLIGHT <span class="thin">FERRY</span></h1>
+  <p class="tag">Fly the red rescue ski-plane under the aurora — thread every glowing
+     ring down the fjord and set her gently on the ice strip at Kittiwake Village.</p>
+  <div class="missions">
+    <article class="mission" data-mission="0">
+      <h2>1 · Aurora Ferry</h2>
+      <p>Medicine for the village clinic. Six lantern rings over the frozen fjord,
+         a full tank, and the whole northern sky putting on a show.</p>
+      <p class="meta">6 RINGS · FULL TANK · CALM AIR</p>
+    </article>
+    <article class="mission" data-mission="1">
+      <h2>2 · Medicine Dash</h2>
+      <p>The ferry boat is iced in and the clinic is waiting. Eight rings, half a
+         tank, and the clock is not your friend tonight.</p>
+      <p class="meta">8 RINGS · HALF TANK · TIMED</p>
+    </article>
+    <article class="mission" data-mission="2">
+      <h2>3 · Storm Return</h2>
+      <p>A torn wing, a crosswind off the peaks and snow squalls rolling in.
+         Five rings between you and the warm lights of home.</p>
+      <p class="meta">5 RINGS · CROSSWIND · HURT AIRFRAME</p>
+    </article>
+  </div>
+  <p class="keys">
+    <b>↑</b><b>↓</b> pitch &nbsp; <b>←</b><b>→</b> bank &nbsp; <b>W</b>/<b>S</b> throttle
+    &nbsp; <b>F</b> flaps &nbsp; <b>G</b> skis &nbsp; <b>C</b> cockpit &nbsp;
+    <b>B</b> brake &nbsp; <b>P</b> pause &nbsp; <b>M</b> sound<br>
+    Mouse drag also flies her. Watch the stall horn — she bites when slow.
+  </p>
+</section>
+
+<section id="result" class="panel hidden">
+  <div id="resultStamp">DELIVERED</div>
+  <p id="resultNote"></p>
+  <button class="again" id="againBtn">Fly another sortie</button>
+</section>
+
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
